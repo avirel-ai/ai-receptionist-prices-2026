@@ -19,6 +19,6 @@ Published entry prices of 395 AI receptionist and AI phone/WhatsApp answering ve
 `vendor`, `published_entry_price` (as written by the vendor), `currency`, `amount` (numeric), `kind` (per month / per unit / set-up fee), `entry_plan` (phone or chat), `note`, `checked` (date), `guide` (Avirel page where the vendor is listed), `vendor_source` (vendor page the price was read from).
 
 ## Licence and citation
-CC BY 4.0. Please cite: *Avirel (2026), "AI Receptionist Prices 2026", https://avirel.ai/guides/ai-receptionist-prices-2026*.
+CC BY 4.0. Please cite: *Avirel (2026), "AI Receptionist Prices 2026", https://avirel.ai/guides/ai-receptionist-prices-2026*. DOI: [10.5281/zenodo.25453946](https://doi.org/10.5281/zenodo.25453946).
 
 Disclosure: compiled by Avirel, which makes an AI receptionist. Avirel itself is excluded from the numbers.
