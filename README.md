@@ -22,3 +22,10 @@ Published entry prices of 395 AI receptionist and AI phone/WhatsApp answering ve
 CC BY 4.0. Please cite: *Avirel (2026), "AI Receptionist Prices 2026", https://avirel.ai/guides/ai-receptionist-prices-2026*. DOI: [10.5281/zenodo.25453946](https://doi.org/10.5281/zenodo.25453946).
 
 Disclosure: compiled by Avirel, which makes an AI receptionist. Avirel itself is excluded from the numbers.
+
+## Related pages from Avirel
+- [Avirel pricing](https://avirel.ai/pricing)
+- [What an AI receptionist costs in the UK](https://avirel.ai/guides/ai-receptionist-cost-uk)
+- [What an AI receptionist costs in Spain](https://avirel.ai/guides/ai-receptionist-cost-spain)
+- [AI receptionist for restaurants](https://avirel.ai/guides/ai-receptionist-restaurants)
+- [AI receptionist for clinics and salons](https://avirel.ai/guides/ai-receptionist-clinics-salons)
