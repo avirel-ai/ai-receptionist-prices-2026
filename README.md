@@ -29,3 +29,6 @@ Disclosure: compiled by Avirel, which makes an AI receptionist. Avirel itself is
 - [What an AI receptionist costs in Spain](https://avirel.ai/guides/ai-receptionist-cost-spain)
 - [AI receptionist for restaurants](https://avirel.ai/guides/ai-receptionist-restaurants)
 - [AI receptionist for clinics and salons](https://avirel.ai/guides/ai-receptionist-clinics-salons)
+
+## Open-source cost calculator
+A free, embeddable calculator built on this data (MIT): [calculator/](calculator/) · live: https://avirel-ai.github.io/ai-receptionist-prices-2026/calculator/

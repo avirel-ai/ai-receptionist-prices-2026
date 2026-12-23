@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI receptionist cost calculator (open data, 2026)</title>
+<meta name="description" content="Free, open-source calculator: how many call minutes you need and which AI receptionists publish an entry price within your budget. Data: AI Receptionist Prices 2026 (CC BY 4.0).">
+<style>
+body{margin:0;padding:14px 16px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a;background:#fff;max-width:900px}
+@media (prefers-color-scheme:dark){body{color:#eee;background:#141414}a{color:#8ab4ff}}
+h1{font-size:20px;margin:0 0 6px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+input,select{padding:8px 10px;border:1px solid rgba(127,127,127,.45);border-radius:8px;font:inherit;background:transparent;color:inherit}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}th{font-size:12px;text-transform:uppercase;opacity:.75}
+.credit{margin-top:12px;font-size:12px;opacity:.85}
+</style>
+</head>
+<body>
+<h1>AI receptionist cost calculator</h1>
+<p>Estimate the call minutes you need each month, then see which AI receptionists publish an entry price within your budget. Prices are each vendor's own published entry price; always check what the plan includes.</p>
+<form id="f" onsubmit="return false;">
+  <label>Currency <select name="cur"><option>€</option><option>$</option><option>£</option><option>A$</option></select></label>
+  <label>Channel <select name="chan"><option value="phone">Phone calls</option><option value="chat">WhatsApp / chat only</option></select></label>
+  <label>Calls per day <input name="calls" type="number" min="0" max="2000" value="10"></label>
+  <label>Minutes per call <input name="len" type="number" min="0.5" max="30" step="0.5" value="3"></label>
+  <label>Monthly budget <input name="budget" type="number" min="0" max="10000" value="100"></label>
+</form>
+<div id="out" aria-live="polite">Loading data…</div>
+<p class="credit">Data: <a href="https://avirel.ai/guides/ai-receptionist-prices-2026" target="_blank" rel="noopener">AI Receptionist Prices 2026</a> by Avirel (CC BY 4.0, DOI <a href="https://doi.org/10.5281/zenodo.25453946" target="_blank" rel="noopener">10.5281/zenodo.25453946</a>). Open source: <a href="https://github.com/avirel-ai/ai-receptionist-prices-2026/tree/main/calculator" target="_blank" rel="noopener">GitHub</a>.</p>
+<script>
+(function(){
+  var f=document.getElementById('f'), out=document.getElementById('out'), D=[];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function money(c,x){return c+(Math.round(x*100)/100).toLocaleString('en-GB');}
+  function run(){
+    if(!D.length) return;
+    var cur=f.cur.value, chan=f.chan.value, calls=Math.max(0,+f.calls.value||0), len=Math.max(0,+f.len.value||0), b=Math.max(0,+f.budget.value||0);
+    var c30=Math.round(calls*30), m=Math.round(c30*len);
+    var all=D.filter(function(r){return r.c===cur&&r.e===chan;}), fit=all.filter(function(r){return r.a<=b;});
+    var h='<p><strong>You need about '+m.toLocaleString('en-GB')+' call minutes a month ('+c30.toLocaleString('en-GB')+' calls).</strong></p>';
+    if(all.length<3){out.innerHTML=h+'<p>Too few vendors publish a monthly price in '+esc(cur)+' for this channel. Try another currency.</p>';return;}
+    if(!fit.length){out.innerHTML=h+'<p>No published entry plan fits this budget. The cheapest starts at '+money(cur,all[0].a)+' a month.</p>';return;}
+    var mid=all[Math.floor(all.length/2)].a;
+    h+='<p>'+fit.length+' of '+all.length+' vendors that publish a monthly price in '+esc(cur)+' start within '+money(cur,b)+'. Median entry price: '+money(cur,mid)+'.</p>';
+    h+='<div style="overflow-x:auto"><table><thead><tr><th>Vendor</th><th>Published entry price</th><th>Checked</th></tr></thead><tbody>';
+    fit.slice(0,15).forEach(function(r){h+='<tr><td><a href="'+esc(r.s)+'" target="_blank" rel="noopener nofollow">'+esc(r.v)+'</a></td><td>'+esc(r.p)+'</td><td><small>'+esc(r.d)+'</small></td></tr>';});
+    h+='</tbody></table></div><p><small>Entry plans often include fewer than '+m.toLocaleString('en-GB')+' minutes. Check the included minutes and the price per extra minute before you buy.</small></p>';
+    out.innerHTML=h;
+  }
+  fetch('data.json').then(function(r){return r.json();}).then(function(d){D=d;run();}).catch(function(){out.textContent='Could not load the data.';});
+  f.addEventListener('input',run); f.addEventListener('change',run);
+})();
+</script>
+</body>
+</html>
